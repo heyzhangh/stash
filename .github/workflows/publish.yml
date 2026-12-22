@@ -25,7 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet boto3 requests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install --quiet requests
       - run: python3 s/tools/publish-tiles.py --quiet --source "https://github.com/$GITHUB_REPOSITORY/releases/download"
         env:
-          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_TOKEN }}
