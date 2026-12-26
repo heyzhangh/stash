@@ -23,5 +23,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SRC_KEY: ${{ secrets.SRC_KEY }}
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
-          K: ${{ secrets.K }}
           CMD: ${{ inputs.a }}
