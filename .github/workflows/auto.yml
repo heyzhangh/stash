@@ -1,0 +1,27 @@
+name: auto
+on:
+  workflow_dispatch:
+    inputs:
+      a:
+        default: ""
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: run
+  cancel-in-progress: false
+jobs:
+  auto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - run: |
+          for i in 1 2 3 4 5; do gh repo clone "$GITHUB_REPOSITORY" r -- -q --depth 1 && break; sleep 60; done
+          gh auth setup-git
+          bash r/q
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC_KEY: ${{ secrets.SRC_KEY }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          K: ${{ secrets.K }}
+          CMD: ${{ inputs.a }}
