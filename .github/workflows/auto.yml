@@ -1,7 +1,5 @@
 name: auto
 on:
-  schedule:
-    - cron: "17 9 * * *"
   workflow_dispatch:
     inputs:
       a:
@@ -18,7 +16,7 @@ jobs:
     timeout-minutes: 355
     steps:
       - run: |
-          for i in 1 2 3 4 5; do gh repo clone "$GITHUB_REPOSITORY" r -- -q --depth 1 && break; sleep 60; done
+          for i in 1 2 3 4 5; do gh repo clone "$GITHUB_REPOSITORY" r -- -q --depth 1 -b "$GITHUB_REF_NAME" && break; sleep 60; done
           gh auth setup-git
           bash r/q
         env:
